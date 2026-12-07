@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="test-lenght lenght4"></div>
+  <div class="test-lenght lenght3"></div>
+  <div class="test-lenght lenght2"></div>
+  <div class="test-lenght lenght1"></div>
+  <h1 class="portfolio">Portfolio</h1>
+  <div class="overlay"></div>
+  <nav id="navbar">
+    <h1 class="portfolio portfolio2">Portfolio</h1>
+    <ul id="menu">
+      <li class="nav-li"><a class="nav-link" href="#welcome-section">Home</a></li>
+      <li class="nav-li"><a class="nav-link" href="#projects">Projects</a></li>
+      <li class="nav-li"><a class="nav-link" href="#contacts">Contacts</a></li>
+      <li class="nav-li"><a class="nav-link link-4" id="profile-link" href="https://wala" target="_blank">LinkedIn 
+        <span class="arraw"><svg class="svg1" width="1.1rem" height="1.1rem" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M23.2198 6.07251L7.6471 6.07251L7.6471 5.07251H24.4269H24.9269V5.57251L24.9269 22.3535L23.9269 22.3535L23.9269 6.77958L5.78019 24.9276L5.07306 24.2205L23.2198 6.07251Z"></path></svg></span>
+      </a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" id="menu-btn" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+  </button>
+</header>
+
+<main>
+  
+  <section id="welcome-section">
+    <div class="hero"> 
+    <p class="hi">Hi I'm</p>
+    <h1>cris lawrence</h1>
+    <h3 class="job"><span class="chevron">&lt;/</span><span id="job-text"></span><span class="caret">_</span><span class="chevron">&gt;</span></h3>
+    <p class="skill">I design and build clean, modern,
+       and responsive web experiences.</p>
+    <button class="her">
+      <span>Let's Get Started</span>
+    </button>
+  </div>
+    <div class="backimg">
+      <div class="cursor"></div>
+    </div>
+    <div class="div-container">
+      <div class="waird-circle"></div>
+      <div class="waird-circle"></div>
+      <div class="waird-circle"></div>
+      <img class="img-me" src="https://blackjackcris.github.io/hosting/wapo%20101.png" alt="Wapo" width="300">
+    </div>
+    <div class="target-cursor-wrapper">
+        <div class="target-cursor-dot"></div>
+        <div class="target-cursor-corner corner-tl"></div>
+        <div class="target-cursor-corner
+        corner-tr"></div>
+        <div class="target-cursor-corner corner-br"></div>
+        <div class="target-cursor-corner corner-bl"></div>
+    </div>
+
+    <div class="frontimg"></div>
+  </section>
+
+  <section id="projects">
+    <div class="project-tile">
+      <a href="https://yourprojectlink.com" target="_blank">The project it's not done yet I'll finish this after i learn JS and react.</a>
+    </div>
+    
+  </section>
+
+  <section id="contacts">
+    <div class="project-tile">
+      <a href="https://yourprojectlink.com" target="_blank">The project it's not done yet I'll finish this after i learn JS and react.</a>
+    </div>
+  </section>
+
+  </main>
+  <script>
+  // nav border
+const sections = document.querySelectorAll("section");
+const navLink = document.querySelectorAll("#navbar a");
+
+const options = {
+  root: null,
+  threshold: 0.6
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLink.forEach(link => {
+        link.classList.remove("text-highlight");
+        if (link.getAttribute("href").slice(1) === entry.target.id) {
+          link.classList.add("text-highlight");
+        }
+      });
+    }
+  });
+}, options);
+
+sections.forEach(section => observer.observe(section));
+
+
+// menu
+const menuBtn = document.getElementById("menu-btn");
+const Navbar = document.getElementById("navbar");
+const navLinks = document.querySelectorAll(".nav-link");
+const navLi = document.querySelectorAll(".nav-li");
+const Overlay = document.querySelector(".overlay");
+
+menuBtn.addEventListener("click", () => {
+  menuBtn.classList.toggle("active");
+  Navbar.classList.toggle("active");
+  Overlay.classList.toggle("active");
+
+  navLi.forEach(li => {
+    li.classList.toggle("active");
+  });
+});
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    menuBtn.classList.remove("active");
+    Navbar.classList.remove("active");
+    Overlay.classList.remove("active");
+
+    navLi.forEach(li => {
+    li.classList.remove("active");
+  });
+  });
+
+  Overlay.addEventListener("click", () => {
+  menuBtn.classList.remove("active");
+  Navbar.classList.remove("active");
+  Overlay.classList.remove("active"); 
+
+  navLi.forEach(li => {
+    li.classList.remove("active");
+  });
+});
+});
+
+
+// text animation
+const roles = ["A Frontend Developer", "A Web Designer", "A UI Developer", "A Junior Developer", "A Responsive Designer"];
+const jobText = document.getElementById("job-text");
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeJob() {
+  const currentRole = roles[roleIndex];
+
+  if (!deleting) {
+    jobText.textContent = currentRole.slice(0, ++charIndex);
+
+    if (charIndex === currentRole.length) {
+      deleting = true;
+      setTimeout(typeJob, 1200); // pause before deleting
+      return;
+    }
+  } else {
+    jobText.textContent = currentRole.slice(0, --charIndex);
+
+    if (charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+  }
+
+  setTimeout(typeJob, deleting ? 35 : 70); // speed: delete faster
+}
+
+typeJob();
+
+// btn animation
+
+const syncPointer = ({ x: pointerX, y: pointerY }) => {
+  const x = pointerX.toFixed(2)
+  const y = pointerY.toFixed(2)
+  const xp = (pointerX / window.innerWidth).toFixed(2)
+  const yp = (pointerY / window.innerHeight).toFixed(2)
+  document.documentElement.style.setProperty('--x', x)
+  document.documentElement.style.setProperty('--xp', xp)
+  document.documentElement.style.setProperty('--y', y)
+  document.documentElement.style.setProperty('--yp', yp)
+}
+document.body.addEventListener('pointermove', syncPointer)
+
+
+
+// cursor trail effect 
+
+const cursor = document.querySelector(".cursor");
+let timeout;
+
+// The target coordinates (where the mouse actually is)
+let targetX = 0;
+let targetY = 0;
+
+// The current coordinates (where the cursor is being drawn)
+let currentX = 0;
+let currentY = 0;
+
+// The easing factor
+const easingFactor = 5;
+
+// Update target coordinates on mousemove
+document.addEventListener("mousemove", (e) => {
+    // Use clientX and clientY for viewport-relative positioning
+    targetX = e.pageX;
+    targetY = e.pageY;
+    
+    cursor.style.display = "block";
+
+    // Clear and set timeout to hide cursor when mouse stops
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        cursor.style.display = "none";
+    }, 700);
+});
+
+// Hide cursor when the mouse leaves the window
+document.addEventListener("mouseout", () => {
+    timeout = setTimeout(() => {
+        cursor.style.display = "none";
+    }, 300);
+});
+
+// The core animation loop
+function animateCursor() {
+    // Easing calculation
+    currentX += (targetX - currentX) / easingFactor;
+    currentY += (targetY - currentY) / easingFactor;
+
+    // Apply the eased position to the cursor's style
+    cursor.style.left = `${currentX}px`;
+    cursor.style.top = `${currentY}px`;
+
+    // Request the next animation frame
+    requestAnimationFrame(animateCursor);
+}
+
+// Start the animation loop
+animateCursor();
+
+
+
+// target-cursor 
+const TargetCursor = document.querySelector(".target-cursor-wrapper");
+var TargetTimeout;
+
+// follow cursor on mousemove
+document.addEventListener("mousemove", (e) => {
+    // Use clientX and clientY for viewport-relative positioning
+    let x = e.clientX;
+    let y = e.clientY;
+
+    TargetCursor.style.top = y + "px";
+    TargetCursor.style.left = x + "px";
+    TargetCursor.style.display = "block";
+});
+
+// cursor effects when mouseout
+document.addEventListener("mouseout", () => {
+    TargetCursor.style.display = "none";
+});
+
+// .image-me stop pointer events
+const img = document.querySelector(".img-me");
+let hideTimeout;
+
+// When mouse moves inside .img-me
+img.addEventListener("mousemove", () => {
+  // Restore your custom cursor
+  img.style.cursor = 'url("assets/heart-32.png") 16 16, auto';
+
+  // Reset timer
+  clearTimeout(hideTimeout);
+
+  // Hide cursor after 1.5s of inactivity
+  hideTimeout = setTimeout(() => {
+    img.style.cursor = "none";
+  }, 2000);
+});
+
+// When leaving .img-me, always restore cursor
+img.addEventListener("mouseleave", () => {
+  clearTimeout(hideTimeout);
+  img.style.cursor = 'url("assets/heart-32.png") 16 16, auto';
+});
+
+// test 101
+
+
+
+
+  </script>
+
+  
+</body>
+</html>
